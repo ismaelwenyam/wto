@@ -1196,7 +1196,11 @@ create_new_branch_worktree() {
 	fi
 
 	run_step "fetch source branch '$source_branch' from origin" git --git-dir="$bare" fetch origin "+refs/heads/$source_branch:refs/remotes/origin/$source_branch"
-	run_step "create new branch '$branch' worktree at '$path'" git --git-dir="$bare" worktree add -b "$branch" "$path" "origin/$source_branch"
+	if [ "$NO_PUSH" -eq 1 ]; then
+		run_step "create new branch '$branch' worktree at '$path'" git --git-dir="$bare" worktree add --no-track -b "$branch" "$path" "origin/$source_branch"
+	else
+		run_step "create new branch '$branch' worktree at '$path'" git --git-dir="$bare" worktree add -b "$branch" "$path" "origin/$source_branch"
+	fi
 	if [ "$NO_PUSH" -eq 0 ]; then
 		run_step "push new branch '$branch' to origin" git -C "$path" push -u origin "$branch"
 	fi

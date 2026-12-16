@@ -341,6 +341,7 @@ make_new_branch_fixture() {
 	[ "$(git -C "$tmp/managed/feat/x" rev-parse HEAD)" = "$main_sha" ]
 	! git --git-dir="$tmp/origin.git" show-ref --verify --quiet refs/heads/feat/x
 	[ -z "$(git --git-dir="$bare" config branch.feat/x.remote)" ]
+	[ -z "$(git --git-dir="$bare" config branch.feat/x.merge)" ]
 	[[ "$output" != *"branch pushed to origin"* ]]
 }
 
